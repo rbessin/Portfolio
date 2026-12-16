@@ -1,42 +1,31 @@
-import Navigation from "./components/Navigation";
-import About from "./components/About";
-import Education from "./components/Education";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Experiences from "./components/Experiences";
-import Footer from "./components/Footer";
-import AnimateOnScroll from "./components/AnimateOnScroll";
-import DotGrid from "./components/DotGrid";
+import Footer from "@/components/layout/Footer";
+import Navigation from "@/components/layout/Navigation";
+import About from "@/components/sections/About";
+import Experience from "@/components/sections/Experience";
+import Hero from "@/components/sections/Hero";
+import Projects from "@/components/sections/Projects";
+import Skills from "@/components/sections/Skills";
+import Ticker from "@/components/sections/Ticker";
+import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
 
+/** The whole site is this one page; each section lives in components/sections. */
 export default function Home() {
   return (
     <>
-      {/* Fixed dot grid behind all content */}
-      <DotGrid />
-
-      {/* Main content sits above the dot grid via z-index */}
-      <main className="relative z-1 min-h-screen">
-        <Navigation />
-        <div className="pt-16">
-          {/* About is above the fold — no animation wrapper to avoid flash */}
+      <Navigation />
+      <main>
+        <Hero />
+        <Ticker />
+        <AnimateOnScroll>
           <About />
-          <AnimateOnScroll>
-            <Education />
-          </AnimateOnScroll>
-          <AnimateOnScroll>
-            <Skills />
-          </AnimateOnScroll>
-          <AnimateOnScroll>
-            <Projects />
-          </AnimateOnScroll>
-          <AnimateOnScroll>
-            <Experiences />
-          </AnimateOnScroll>
-          <AnimateOnScroll>
-            <Footer />
-          </AnimateOnScroll>
-        </div>
+        </AnimateOnScroll>
+        <Experience />
+        <Projects />
+        <AnimateOnScroll>
+          <Skills />
+        </AnimateOnScroll>
       </main>
+      <Footer />
     </>
   );
 }

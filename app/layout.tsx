@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,15 +14,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const description =
+  "Computer Science student at Northeastern University Honors College building well-crafted, genuinely useful software.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://raphaelbessin.com"),
   title: "Raphaël Bessin - Software Engineer",
-  description:
-    "Computer Science student at Northeastern University Honors College building well-crafted, genuinely useful software.",
+  description,
   openGraph: {
     title: "Raphaël Bessin - Software Engineer",
-    description:
-      "Computer Science student at Northeastern University Honors College building well-crafted, genuinely useful software.",
+    description,
     siteName: "Raphaël Bessin",
     images: [
       {
@@ -37,8 +45,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Raphaël Bessin - Software Engineer",
-    description:
-      "Computer Science student at Northeastern University Honors College building well-crafted, genuinely useful software.",
+    description,
     images: ["/profile.jpg"],
   },
 };
@@ -49,9 +56,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable}`}
+    >
       <head>
+        {/* Some browser extensions inject attributes into the first <script>
+            in <head> before React hydrates; that's not a real mismatch. */}
         <script
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `
           (function() {
@@ -67,9 +81,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         {children}
         <Analytics />
         <SpeedInsights />
