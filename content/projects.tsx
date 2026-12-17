@@ -1,77 +1,75 @@
 import type { ReactNode } from "react";
 
-/**
- * Projects, in display order. The first one is featured (wide card);
- * the rest go in the grid. `game` adds a "Play the mini-game" pop-up button.
- * Images live in /public/projects. A project with no image shows the live
- * reaction–diffusion preview instead.
- */
+/** In display order. A project without an image shows the live reaction–diffusion field. */
 export type Project = {
   name: string;
   kicker: string;
   description: ReactNode;
   tags: string[];
+  stack: string[];
   github: string | null;
   live: string | null;
   status: "Completed" | "In Progress";
   image: string | null;
   award?: string;
-  /** A mini-game that opens in a pop-up from the card. */
   game?: "adder";
 };
 
 export const projects: Project[] = [
   {
     name: "CurbYourCarbon",
-    kicker: "Chrome extension · 24-hour build",
+    kicker: "Chrome extension · hackathon winner",
     description: (
       <>
-        Assembled a team from scratch, built the MVP and led the full feature
-        set in <b>24 hours</b>. A CO₂ estimation engine combining network usage
-        (Performance API) with regional grid carbon intensity (ElectricityMaps)
-        and goal tracking. <b>Published to the Chrome Web Store.</b>
+        Led a <b>3-person team</b> on a Chrome extension that estimates the CO₂
+        of your browsing and turns it into miles driven and phone charges.{" "}
+        <b>Published to the Chrome Web Store.</b>
       </>
     ),
-    tags: ["JavaScript", "Performance API", "ElectricityMaps API"],
+    tags: ["JavaScript", "APIs"],
+    stack: ["JavaScript", "HTML/CSS"],
     github: "https://github.com/rbessin/CurbYourCarbon",
     live: null,
     status: "Completed",
-    image: "/projects/curb-your-carbon.png",
-    award: "Won HackBeanpot · Social Impact & Sustainability",
+    image: "/projects/curb-your-carbon.webp",
+    award: "HackBeanpot winner · Social Impact",
   },
   {
     name: "Stride Editor",
     kicker: "Predictive rich-text editor",
     description: (
       <>
-        A browser-based editor powered by <b>n-gram language models</b> trained
-        on <b>10 Project Gutenberg books</b>, with a full data pipeline,
-        VSCode-style navigation via the <b>File System Access API</b>, and{" "}
-        <b>KaTeX</b> math rendering.
+        A browser text editor with tab-complete from a <b>four-gram model</b>{" "}
+        with fallbacks, trained on <b>10 Project Gutenberg books</b>. A
+        build-time pipeline tokenizes and prunes the models, and the{" "}
+        <b>File System Access API</b> gives it VSCode-style navigation.
       </>
     ),
-    tags: ["Next.js", "TypeScript", "Quill.js", "N-gram", "KaTeX"],
+    tags: ["Next.js", "TypeScript", "Quill.js", "N-gram"],
+    stack: ["Next.js", "TypeScript", "Vercel"],
     github: "https://github.com/rbessin/stride-editor",
     live: "https://stride-text-editor.vercel.app/",
     status: "Completed",
-    image: "/projects/stride-editor.png",
+    image: "/projects/stride-editor.webp",
   },
   {
     name: "Signal Relay",
     kicker: "Digital logic simulator in Godot",
     description: (
       <>
-        A circuit simulator with a <b>chip abstraction system</b> and automatic
-        pin detection. Killed <b>multi-minute freezes</b> with a two-state lazy
-        instantiation architecture — visual-only by default, fully instantiated
-        on simulate — cutting loads to <b>seconds</b>.
+        A logic simulator where <b>7 base gates</b> and edge-triggered memory
+        compose into nested <b>custom chips</b> with automatic pin detection. A
+        two-state architecture cut <b>multi-minute freezes</b> to <b>seconds</b>
+        , and event-driven propagation re-evaluates only the gates whose inputs
+        changed.
       </>
     ),
     tags: ["Godot", "GDScript", "Digital Logic"],
+    stack: ["Godot", "GDScript"],
     github: "https://github.com/rbessin/signal-relay",
     live: null,
     status: "Completed",
-    image: "/projects/signal-relay.png",
+    image: "/projects/signal-relay.webp",
     game: "adder",
   },
   {
@@ -79,14 +77,13 @@ export const projects: Project[] = [
     kicker: "Turing patterns on WebGPU",
     description: (
       <>
-        Alan Turing&apos;s <b>Gray-Scott model</b> — the mathematics behind
-        leopard spots and coral — in <b>WebGPU</b> compute shaders (WGSL), with
-        ping-pong storage textures and an interactive parameter explorer. The
-        box above is a small version of it, running live. Hover over it to
-        sprinkle in more chemicals.
+        Alan Turing&apos;s <b>Gray-Scott model</b>, the maths behind leopard
+        spots, in <b>WebGPU</b> compute shaders with an interactive parameter
+        explorer. The picture is a small live version: move your mouse over it.
       </>
     ),
     tags: ["WebGPU", "TypeScript", "WGSL", "Compute Shaders"],
+    stack: ["TypeScript"],
     github: "https://github.com/rbessin/Reaction-Diffusion-Patterns",
     live: null,
     status: "In Progress",
@@ -103,9 +100,10 @@ export const projects: Project[] = [
       </>
     ),
     tags: ["Next.js", "Firebase", "Tailwind"],
+    stack: ["Next.js", "Firebase", "Tailwind", "Vercel"],
     github: "https://github.com/SKY3E/The-Ocean-Scout",
     live: "https://the-ocean-scout.vercel.app/",
     status: "Completed",
-    image: "/projects/ocean-scout.png",
+    image: "/projects/ocean-scout.webp",
   },
 ];

@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-/* `dark:` follows the site toggle, not just the OS setting. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme {
   --color-paper: var(--paper);
   --color-paper-deep: var(--paper-deep);
@@ -13,37 +10,23 @@
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-sun: var(--sun);
-  --font-serif: var(--font-instrument), "Times New Roman", serif;
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-/* Paper & ink, vermilion + cobalt accents, and a little sunshine. */
+/* Same palette as components/site/theme.ts, for the mini-games and pop-ups. */
 :root {
-  --paper: #efe9dd;
-  --paper-deep: #e6dfd0;
-  --ink: #17150f;
-  --ink-soft: #3d3a31;
-  --muted: #7d7667;
-  --rule: rgba(23, 21, 15, 0.16);
-  --accent: #d6402a;
-  --accent-2: #3559d6;
-  --sun: #f3c14b;
-  --shadow: #17150f;
-  color-scheme: light;
-}
-
-[data-theme="dark"] {
-  --paper: #100f0c;
-  --paper-deep: #181612;
-  --ink: #ece5d6;
-  --ink-soft: #c2bba9;
-  --muted: #847d6d;
-  --rule: rgba(236, 229, 214, 0.14);
-  --accent: #ff5b3d;
-  --accent-2: #7d98ff;
-  --sun: #f3c14b;
-  --shadow: #000000;
+  --bg: #07090b;
+  --paper: #0d1115;
+  --paper-deep: #131a20;
+  --ink: #d7e0e6;
+  --ink-soft: #b4c0c8;
+  --muted: #8592a0;
+  --rule: #1c242c;
+  --accent: #c6ff3d;
+  --accent-2: #3dd6ff;
+  --sun: #ffb83d;
+  --x-rd: #c6ff3d;
   color-scheme: dark;
 }
 
@@ -53,68 +36,23 @@ html {
 
 body {
   overflow-x: clip;
-  background-color: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--paper);
+  color: var(--bg);
 }
 
-/* Paper grain over everything. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
-  opacity: 0.07;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-[data-theme="dark"] body::after {
-  mix-blend-mode: screen;
-  opacity: 0.05;
-}
-
-.theme-label-dark,
-[data-theme="dark"] .theme-label-light {
-  display: none;
-}
-[data-theme="dark"] .theme-label-dark {
-  display: inline;
-}
-
-/* In the components layer so utility classes (colours etc.) can override. */
 @layer components {
-  /* Chunky, friendly cards with a hard offset shadow. */
-  .card {
-    border: 1.5px solid var(--ink);
-    border-radius: 1.25rem;
-    box-shadow: 5px 5px 0 var(--ink);
-    transform: rotate(var(--tilt, 0deg));
-    transition:
-      transform 0.25s ease,
-      box-shadow 0.25s ease;
-  }
-  .card:hover {
-    transform: translate(-3px, -3px) rotate(0deg);
-    box-shadow: 9px 9px 0 var(--ink);
-  }
-
-  /* Little rounded labels */
   .sticker {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    border: 1.5px solid var(--ink);
-    border-radius: 999px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
     padding: 0.3rem 0.8rem;
     font-family: var(--font-mono);
     font-size: 11px;
@@ -122,90 +60,20 @@ body::after {
     letter-spacing: 0.14em;
     color: var(--ink);
   }
+}
 
-  /* Soft dot paper for a section background */
-  .dots {
-    background-image: radial-gradient(var(--rule) 1.2px, transparent 1.2px);
-    background-size: 22px 22px;
+.hero-grid {
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
-}
-
-/* Rich text inside entries */
-.prose-ink b {
-  font-weight: 500;
-  color: var(--ink);
-}
-
-/* Drop cap for the opening paragraph */
-.drop-cap::first-letter {
-  font-family: var(--font-serif);
-  float: left;
-  font-size: 4.6em;
-  line-height: 0.8;
-  padding: 0.08em 0.12em 0 0;
-  color: var(--accent);
-}
-
-/* Infinite ticker */
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.ticker {
-  animation: ticker 48s linear infinite;
-}
-
-/* Link with an ink underline that draws itself */
-.ink-link {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.35s ease;
-}
-.ink-link:hover {
-  background-size: 100% 1px;
-}
-
-/* Contact headline: English ↔ French on hover */
-.swap {
-  display: inline-grid;
-  overflow: hidden;
-  /* Room for descenders (the "y" in "Say") and italic overhang. */
-  padding: 0.04em 0.12em 0.2em 0;
-}
-/* The outgoing line fades out quickly while it slides; the incoming one
-   fades in a beat later, so the clipped edge is never visible. */
-.swap > span {
-  grid-area: 1 / 1;
-  transition:
-    transform 0.6s cubic-bezier(0.7, 0, 0.2, 1),
-    opacity 0.3s ease;
-}
-.swap > span:first-child {
-  transition-delay: 0s, 0.25s;
-}
-.swap > span:last-child {
-  transform: translateY(130%);
-  opacity: 0;
-}
-.swap:hover > span:first-child,
-.swap:focus-visible > span:first-child {
-  transform: translateY(-130%);
-  opacity: 0;
-  transition-delay: 0s, 0s;
-}
-.swap:hover > span:last-child,
-.swap:focus-visible > span:last-child {
-  transform: translateY(0);
-  opacity: 1;
-  transition-delay: 0s, 0.25s;
-}
-
-/* Wrong-move wobble for the chess puzzle */
-.ticker-wrap:hover .ticker {
-  animation-play-state: paused;
 }
 
 @keyframes bob {
@@ -217,6 +85,7 @@ body::after {
     transform: translateY(-7px) rotate(3deg);
   }
 }
+
 @keyframes flash {
   from {
     opacity: 0.9;
@@ -225,6 +94,7 @@ body::after {
     opacity: 0;
   }
 }
+
 @keyframes shake {
   20%,
   60% {
@@ -236,7 +106,6 @@ body::after {
   }
 }
 
-/* Current flowing through a lit wire */
 @keyframes wire-flow {
   to {
     stroke-dashoffset: -28;
@@ -247,18 +116,15 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wire-flow {
-    animation: none;
-    stroke-dasharray: none;
-  }
-  .card,
-  .card:hover {
-    transform: none;
-  }
   html {
     scroll-behavior: auto;
   }
-  .ticker {
-    animation: none;
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wire-flow {
+    stroke-dasharray: none;
   }
 }

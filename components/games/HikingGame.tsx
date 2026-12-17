@@ -1,28 +1,22 @@
 "use client";
 import { useMemo, useState } from "react";
 
-/**
- * "Beat Dijkstra": hike across a generated topographic map from camp to the
- * summit, spending as little energy as possible. Every step costs 1, each
- * level climbed costs 3, each level descended costs 1.5, and lakes can't be
- * crossed. At the summit, the
- * optimal route (Dijkstra's algorithm) is revealed for comparison.
- */
+/** Step costs 1, each level up 3, each level down 1.5; lakes block. Compared against Dijkstra at the summit. */
 
 const N = 9;
 
-// Low → high: lake, meadows, forest, scrub, rock, snow.
+// Low → high: lake, then dark green up to lime at the summit.
 const PALETTE = [
-  "#5b86b0",
-  "#7fb07a",
-  "#6e9f5f",
-  "#8fae63",
-  "#b3b46b",
-  "#c7a978",
-  "#a8876a",
-  "#8c7563",
-  "#c9c0b6",
-  "#f6f3ec",
+  "#173a4a",
+  "#1a2a22",
+  "#203524",
+  "#284327",
+  "#31532a",
+  "#3d672c",
+  "#4d812e",
+  "#67a52f",
+  "#95d834",
+  "#c6ff3d",
 ];
 
 function mulberry32(seed: number) {
@@ -167,7 +161,7 @@ export default function HikingGame() {
         </span>
       </div>
 
-      <div className="relative aspect-square w-full overflow-hidden rounded-xl border-[1.5px] border-ink">
+      <div className="relative aspect-square w-full overflow-hidden rounded-md border border-rule">
         <div className="grid h-full w-full grid-cols-9 grid-rows-9">
           {map.h.map((v, i) => {
             const isNext = nextSteps.includes(i);
@@ -182,9 +176,9 @@ export default function HikingGame() {
                     ? "Lake"
                     : `Elevation ${v}${isNext ? ", step here" : ""}`
                 }
-                className={`relative flex items-center justify-center font-mono text-[10px] text-[#17150f]/35 transition ${
+                className={`relative flex items-center justify-center font-mono text-[10px] text-[#d7e0e6]/40 transition ${
                   isNext
-                    ? "cursor-pointer z-10 shadow-[inset_0_0_0_2px_rgba(23,21,15,0.55)] hover:brightness-110"
+                    ? "cursor-pointer z-10 shadow-[inset_0_0_0_2px_rgba(255,255,255,0.85)] hover:brightness-110"
                     : ""
                 }`}
                 style={{ backgroundColor: PALETTE[v] }}
@@ -242,8 +236,8 @@ export default function HikingGame() {
       </div>
 
       {done ? (
-        <div className="mt-4 rounded-xl border-[1.5px] border-ink bg-sun/40 p-4">
-          <p className="font-serif text-2xl text-ink">
+        <div className="mt-4 rounded-md border border-rule bg-sun/40 p-4">
+          <p className="font-sans font-black italic uppercase text-2xl text-ink">
             Summit! {spent.toFixed(1)} energy vs Dijkstra&apos;s{" "}
             {best.cost.toFixed(1)}
           </p>

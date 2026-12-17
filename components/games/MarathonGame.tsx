@@ -1,12 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/**
- * Marathon pacer: 42.195 km compressed into ~40 seconds (1 real second = 5
- * race minutes). Each tap is a stride that adds speed; speed decays on its
- * own. Running fast drains energy quadratically, and hitting zero means you
- * "bonk" and can only walk until you recover. Even pacing wins.
- */
+/** 1 real second = 5 race minutes. Speed drains energy quadratically; at zero you bonk and walk. */
 
 const DIST = 42.195;
 const SCALE = 300; // race seconds per real second
@@ -117,14 +112,13 @@ export default function MarathonGame() {
 
   return (
     <div className="select-none">
-      {/* Road */}
-      <div className="relative h-32 overflow-hidden rounded-xl border-[1.5px] border-ink bg-[#8fbf7f]">
-        <div className="absolute inset-x-0 top-3 h-3 bg-[#7aa86c]" />
+      <div className="relative h-32 overflow-hidden rounded-md border border-rule bg-[#121820]">
+        <div className="absolute inset-x-0 top-3 h-3 bg-[#1a222b]" />
         <div
-          className="absolute inset-x-0 top-10 h-16 bg-[#4b4a55]"
+          className="absolute inset-x-0 top-10 h-16 bg-[#1c242c]"
           style={{
             backgroundImage:
-              "linear-gradient(90deg, #f6f1e7 0 26px, transparent 26px)",
+              "linear-gradient(90deg, #6b7a86 0 26px, transparent 26px)",
             backgroundSize: "60px 3px",
             backgroundRepeat: "repeat-x",
             backgroundPosition: `${-((d * PX_PER_KM) % 60)}px center`,
@@ -170,31 +164,29 @@ export default function MarathonGame() {
           </span>
         </span>
         {bonk && (
-          <span className="absolute top-2 right-3 rotate-3 rounded-full border-[1.5px] border-[#17150f] bg-accent px-2.5 py-0.5 font-mono text-[11px] text-[#f6f1e7]">
+          <span className="absolute top-2 right-3 rotate-3 rounded-full border border-rule bg-accent px-2.5 py-0.5 font-mono text-[11px] text-paper">
             BONK! walking it off…
           </span>
         )}
       </div>
 
-      {/* Stats */}
       <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
         {[
           ["Time", clock(t)],
           ["Distance", `${d.toFixed(1)} km`],
           ["Pace", `${pace(v)}/km`],
         ].map(([k, val]) => (
-          <div key={k} className="rounded-xl bg-paper-deep px-2 py-2">
+          <div key={k} className="rounded-md bg-paper-deep px-2 py-2">
             <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
               {k}
             </dt>
-            <dd className="font-serif text-xl whitespace-nowrap text-ink sm:text-2xl">
+            <dd className="font-sans font-black italic uppercase text-xl whitespace-nowrap text-ink sm:text-2xl">
               {val}
             </dd>
           </div>
         ))}
       </dl>
 
-      {/* Speed + energy meters */}
       <div className="mt-4 space-y-3">
         <div>
           <div className="mb-1 flex justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
@@ -202,10 +194,10 @@ export default function MarathonGame() {
             <span>easy · sweet spot · danger</span>
           </div>
           <div
-            className="relative h-3.5 rounded-full border-[1.5px] border-ink"
+            className="relative h-3.5 rounded-full border border-rule"
             style={{
               background:
-                "linear-gradient(90deg, #6f87d9 0 46%, #8fc27a 46% 77%, #f3c14b 77% 83%, #d6402a 83%)",
+                "linear-gradient(90deg, #3dd6ff 0 46%, #c6ff3d 46% 77%, #ffb83d 77% 83%, #ff3d5e 83%)",
             }}
           >
             <span
@@ -218,7 +210,7 @@ export default function MarathonGame() {
           <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
             Energy
           </div>
-          <div className="h-3.5 overflow-hidden rounded-full border-[1.5px] border-ink bg-paper-deep">
+          <div className="h-3.5 overflow-hidden rounded-full border border-rule bg-paper-deep">
             <div
               className="h-full transition-[background-color] duration-300"
               style={{
@@ -236,8 +228,10 @@ export default function MarathonGame() {
       </div>
 
       {phase === "done" ? (
-        <div className="mt-5 rounded-xl border-[1.5px] border-ink bg-sun/40 p-4">
-          <p className="font-serif text-3xl text-ink">Finished in {clock(t)}</p>
+        <div className="mt-5 rounded-md border border-rule bg-sun/40 p-4">
+          <p className="font-sans font-black italic uppercase text-3xl text-ink">
+            Finished in {clock(t)}
+          </p>
           <p className="mt-1 text-sm text-ink-soft">{verdict(t)}</p>
           <div className="mt-3 flex items-center justify-between">
             <span className="font-mono text-[11px] text-muted">
@@ -260,7 +254,7 @@ export default function MarathonGame() {
               ev.preventDefault();
               stride();
             }}
-            className="mt-5 w-full touch-manipulation rounded-xl border-[1.5px] border-ink bg-accent-2 py-4 font-mono text-sm uppercase tracking-[0.16em] text-paper shadow-[4px_4px_0_var(--ink)] transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_var(--ink)]"
+            className="mt-5 w-full touch-manipulation rounded-md border border-rule bg-accent-2 py-4 font-mono text-sm uppercase tracking-[0.16em] text-paper transition active:translate-x-[2px] active:translate-y-[2px] active:"
           >
             {phase === "ready" ? "Tap (or Space) to start" : "Stride!"}
           </button>

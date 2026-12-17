@@ -49,7 +49,6 @@ export default function ChessGame() {
     setThinking(false);
   };
 
-  // The bot answers whenever it's black's turn.
   useEffect(() => {
     if (!thinking) return;
     const id = setTimeout(() => {
@@ -132,7 +131,7 @@ export default function ChessGame() {
 
       <div className="[container-type:inline-size]">
         <div
-          className={`grid aspect-square w-full grid-cols-8 grid-rows-8 overflow-hidden rounded-xl border-[1.5px] border-ink ${
+          className={`grid aspect-square w-full grid-cols-8 grid-rows-8 overflow-hidden rounded-md border border-rule ${
             puzzleFailed ? "animate-[shake_0.4s]" : ""
           }`}
           role="grid"
@@ -155,8 +154,8 @@ export default function ChessGame() {
                 onClick={() => click(i)}
                 aria-label={`${C.squareName(i)}${p ? `, ${white ? "white" : "black"} ${p.toLowerCase()}` : ""}`}
                 className={`relative flex min-h-0 items-center justify-center text-[9.5cqw] leading-none ${
-                  dark ? "bg-[#6f87d9]" : "bg-[#f1e4c3]"
-                } ${isLast ? "!bg-[#f3d77a]" : ""} ${selected === i ? "!bg-sun" : ""} ${
+                  dark ? "bg-[#6b7a86]" : "bg-[#c3ccd3]"
+                } ${isLast ? "!bg-[#c6ff3d]/70" : ""} ${selected === i ? "!bg-sun" : ""} ${
                   isKingInCheck ? "!bg-accent" : ""
                 } ${white && state.turn === "w" ? "cursor-pointer" : ""}`}
               >

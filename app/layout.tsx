@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,15 +14,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
 const description =
   "Computer Science student at Northeastern University Honors College building well-crafted, genuinely useful software.";
+
+export const viewport: Viewport = { themeColor: "#07090b" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://raphaelbessin.com"),
@@ -32,21 +27,12 @@ export const metadata: Metadata = {
     title: "Raphaël Bessin - Software Engineer",
     description,
     siteName: "Raphaël Bessin",
-    images: [
-      {
-        url: "/profile.jpg",
-        width: 300,
-        height: 300,
-        alt: "Raphaël Bessin",
-      },
-    ],
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Raphaël Bessin - Software Engineer",
     description,
-    images: ["/profile.jpg"],
   },
 };
 
@@ -56,31 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable}`}
-    >
-      <head>
-        {/* Some browser extensions inject attributes into the first <script>
-            in <head> before React hydrates; that's not a real mismatch. */}
-        <script
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: `
-          (function() {
-            try {
-              var theme = localStorage.getItem('theme');
-              if (!theme) {
-                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-              }
-              document.documentElement.setAttribute('data-theme', theme);
-            } catch (e) {}
-          })();
-        `,
-          }}
-        />
-      </head>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="antialiased">
         {children}
         <Analytics />

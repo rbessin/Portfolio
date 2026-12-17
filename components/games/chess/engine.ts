@@ -1,11 +1,4 @@
-/**
- * A small, dependency-free chess engine: full move legality (check, castling,
- * en passant, promotion), game status, and an alpha-beta bot.
- *
- * Squares are indexed 0..63 from a8 (0) to h1 (63), row by row, so index
- * order matches how the board is drawn. Pieces are FEN letters: uppercase for
- * white, lowercase for black, "" for empty.
- */
+/** Squares run 0..63 from a8 to h1. Pieces are FEN letters (uppercase white), "" for empty. */
 
 export type Color = "w" | "b";
 
@@ -296,8 +289,6 @@ export function gameStatus(s: State): Status {
   if (rest.length === 1 && "nNbB".includes(rest[0])) return "draw";
   return "ongoing";
 }
-
-// ---------------------------------------------------------------- the bot
 
 const VALUE: Record<string, number> = {
   p: 100,

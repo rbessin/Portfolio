@@ -1,12 +1,7 @@
 "use client";
 import { useId, useRef, useState } from "react";
 
-/**
- * "Golden hour": a generated sunset panorama. Drag the viewfinder and zoom to
- * frame a shot; each photo is scored on the rule of thirds (a subject on a
- * power point, the horizon on a third line). Shots are re-rendered from the
- * same scene, cropped by the frame, into a little film strip.
- */
+/** Each shot is scored on the rule of thirds: horizon on a third line, subject on a crossing. */
 
 const W = 1200;
 const H = 600;
@@ -191,7 +186,7 @@ export default function PhotoGame() {
 
   return (
     <div className="select-none">
-      <div className="relative overflow-hidden rounded-xl border-[1.5px] border-ink">
+      <div className="relative overflow-hidden rounded-md border border-rule">
         <svg
           ref={svg}
           viewBox={`0 0 ${W} ${H}`}
@@ -283,7 +278,7 @@ export default function PhotoGame() {
         <button
           type="button"
           onClick={shoot}
-          className="rounded-full border-[1.5px] border-ink bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#f6f1e7] shadow-[3px_3px_0_var(--ink)] transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+          className="rounded-full border border-rule bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-paper transition active:translate-x-[2px] active:translate-y-[2px]"
         >
           ◉ Shoot
         </button>
@@ -306,8 +301,10 @@ export default function PhotoGame() {
       >
         {last ? (
           <>
-            <b className="font-serif text-xl text-ink">{last.total}/100</b> ·{" "}
-            {last.tip}
+            <b className="font-sans font-black italic uppercase text-xl text-ink">
+              {last.total}/100
+            </b>{" "}
+            · {last.tip}
           </>
         ) : (
           "Drag the frame to compose, then shoot. Aim for the rule of thirds."
@@ -315,7 +312,7 @@ export default function PhotoGame() {
       </p>
 
       {shots.length > 0 && (
-        <div className="mt-2 rounded-xl bg-[#17150f] p-2">
+        <div className="mt-2 rounded-md bg-[#17150f] p-2">
           <div className="grid grid-cols-4 gap-2">
             {shots.map((s) => (
               <figure

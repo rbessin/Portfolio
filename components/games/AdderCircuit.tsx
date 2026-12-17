@@ -1,13 +1,7 @@
 "use client";
 import { useState } from "react";
 
-/**
- * A 2-bit ripple-carry adder, the Signal Relay way: flip input bits, watch
- * current flow through real gates, then package the gates into chips.
- *
- *   bit 0 (half adder):  S0 = A0 ⊕ B0,  C0 = A0 · B0
- *   bit 1 (full adder):  S1 = A1 ⊕ B1 ⊕ C0,  S2 = A1·B1 + (A1 ⊕ B1)·C0
- */
+/** 2-bit ripple-carry adder: S0 = A0⊕B0, C0 = A0·B0, S1 = A1⊕B1⊕C0, S2 = A1·B1 + (A1⊕B1)·C0. */
 
 type Bit = "A1" | "B1" | "A0" | "B0";
 type GateKind = "AND" | "OR" | "XOR";
@@ -217,7 +211,6 @@ export default function AdderCircuit() {
         role="group"
         aria-label="Two-bit adder circuit"
       >
-        {/* ---- Gate view ---- */}
         <g style={fade(!chips)} aria-hidden={chips}>
           <Wire d="M62 60 H120 V80 H220" on={A1} />
           <Wire d="M120 80 V155 H220" on={A1} />
@@ -253,7 +246,6 @@ export default function AdderCircuit() {
           <Gate kind="OR" x={500} y={150} on={s2} />
         </g>
 
-        {/* ---- Chip view ---- */}
         <g style={fade(chips)} aria-hidden={!chips}>
           <Wire d="M62 60 H120 V80 H360" on={A1} />
           <Wire d="M62 120 H360" on={B1} />
@@ -281,12 +273,10 @@ export default function AdderCircuit() {
           />
         </g>
 
-        {/* ---- Outputs ---- */}
         <Led y={100} on={s1} label="×2" />
         <Led y={175} on={s2} label="×4" />
         <Led y={250} on={s0} label="×1" />
 
-        {/* ---- Input switches ---- */}
         {INPUTS.map(({ key, y }) => (
           <g
             key={key}
@@ -306,7 +296,7 @@ export default function AdderCircuit() {
             <text
               x={0}
               y={y + 5}
-              className="fill-ink font-serif text-[15px] italic"
+              className="fill-ink font-mono text-[15px] italic"
             >
               {key}
             </text>
@@ -336,7 +326,7 @@ export default function AdderCircuit() {
 
       <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
         <div aria-live="polite">
-          <p className="font-serif text-5xl leading-none text-ink md:text-6xl">
+          <p className="font-sans font-black italic text-5xl leading-none text-ink md:text-6xl">
             {a} <span className="text-muted">+</span> {b}{" "}
             <span className="text-muted">=</span>{" "}
             <em className="text-accent">{sum}</em>

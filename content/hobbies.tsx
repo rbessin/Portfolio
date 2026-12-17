@@ -1,42 +1,36 @@
 import type { ReactNode } from "react";
 import type { GameId } from "@/components/games";
 
-/**
- * "When I'm not coding…" cards. Each one opens a mini-game in a pop-up;
- * `game` picks it from components/games/index.ts.
- */
+/** Each hobby card opens the mini-game named by `game`. */
 export const hobbies: {
   game: GameId;
   glyph: string;
   label: string;
   note: string;
-  tone: string;
-  tilt: string;
+  stat: string;
   title: ReactNode;
   blurb: string;
 }[] = [
   {
     glyph: "♞",
     game: "chess",
+    stat: "Puzzles or a quick game",
     label: "Chess",
     note: "Up for a game? Tap me",
-    tone: "bg-accent-2 text-paper",
-    tilt: "-3deg",
     title: (
       <>
         Chess <em className="text-accent">break</em>
       </>
     ),
     blurb:
-      "Real rules, and a small bot I wrote that searches a few moves ahead.",
+      "Real rules. Solve a mate-in-2 puzzle, or play a quick game against a small bot that looks a few moves ahead.",
   },
   {
     glyph: "42.2",
     game: "marathon",
+    stat: "42.2 km · in training",
     label: "Marathon",
     note: "Currently in training. Race me",
-    tone: "bg-sun text-[#17150f]",
-    tilt: "2deg",
     title: (
       <>
         Marathon <em className="text-accent">pacer</em>
@@ -48,10 +42,9 @@ export const hobbies: {
   {
     glyph: "▲",
     game: "hiking",
+    stat: "Elevation over pace",
     label: "Hiking",
     note: "Whenever I can get outside",
-    tone: "bg-accent text-paper",
-    tilt: "-1.5deg",
     title: (
       <>
         Beat <em className="text-accent">Dijkstra</em>
@@ -63,10 +56,9 @@ export const hobbies: {
   {
     glyph: "◉",
     game: "photo",
+    stat: "Frames from the road",
     label: "Photography",
     note: "Mostly while traveling",
-    tone: "bg-paper-deep text-ink",
-    tilt: "3deg",
     title: (
       <>
         Golden <em className="text-accent">hour</em>

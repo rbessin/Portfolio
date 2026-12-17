@@ -10,49 +10,23 @@ npm run build
 ## Where things live
 
 ```
-app/                    Next.js entry: layout, the one page, global styles
-  page.tsx              the order of the sections
-  layout.tsx            fonts, metadata, theme script
-  globals.css           colour tokens, .card / .sticker, animations
-
-content/                ← the words: edit these to update the site
-  site.ts               name, email, links, cities, nav, banner items, section ids
-  projects.tsx          project cards (first = featured; `game` adds a mini-game pop-up)
-  experience.tsx        jobs, teams and schools (cards show 3 bullets,
-                        the rest behind "+ N more")
-  skills.ts             skill categories and spoken languages
-  hobbies.tsx           "When I'm not coding…" cards
-
+app/                    layout, the page, global styles, link-preview image
+content/                the words: edit these to update the site
+  site.ts               name, links, hero and About copy
+  experience.tsx        jobs, teams and schools, with their timeline spans
+  projects.tsx          projects (`game` adds the Signal Relay mini-game)
+  skills.ts             skill categories, languages, Skills filter chips
+  hobbies.tsx           hobby cards and the mini-game each one opens
 components/
-  layout/               Navigation, Footer
-  sections/             one file per page section: Hero, Ticker, About,
-                        Experience, Projects, Skills
-  ui/                   shared building blocks: SectionHeading, GameDialog
-                        (the pop-up every game opens in), HobbyCard,
-                        AnimateOnScroll
-  games/                the interactive bits
-    index.ts            which game each hobby card opens, and its pop-up size
-    chess/              ChessGame + engine.ts (rules, bot, mate solver)
-    MarathonGame, HikingGame, PhotoGame
-    AdderCircuit        the Signal Relay mini-game; AdderGame is its pop-up button
-  reaction-diffusion/   the hero / project-preview simulation
-    ReactionField.tsx   the React component and animation loop
-    gpu-engine.ts       WebGL2 shaders (used when available)
-    cpu-engine.ts       fallback for devices without fast WebGL2
-    seed.ts             grows the starting pattern from on-page text
-
+  site/                 one file per section, plus theme.ts (palette, section ids) and ui.tsx
+  games/                the mini-games, GameDialog (their pop-up) and popups.tsx
+  reaction-diffusion/   the live pattern shown for the Reaction–Diffusion project
 public/                 images, resume.pdf
 ```
 
 ### Common edits
 
-- **Change text or add a project / job / skill:** `content/`. Components only
-  handle layout, so you shouldn't need to touch them.
+- **Change text or add a project, job or skill:** `content/`.
 - **Add a hobby game:** build it in `components/games/`, register it in
   `components/games/index.ts`, then add a card in `content/hobbies.tsx`.
-- **Rename or add a section:** add its id in `content/site.ts` (`sections`
-  and `nav`), then its component in `components/sections/` and `app/page.tsx`.
-- **Colours and shared styles:** `app/globals.css`.
-
-All imports use the `@/` alias for the project root, e.g.
-`import { profile } from "@/content/site"`.
+- **Colours:** `components/site/theme.ts` for the page, `app/globals.css` for the mini-games.

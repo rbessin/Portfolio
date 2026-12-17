@@ -1,11 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/**
- * A pop-up that holds a mini-game. Renders whatever `trigger` returns (call
- * `open` from it), plus the dialog. The game only mounts while the dialog is
- * open, so it starts fresh each time and nothing runs in the background.
- */
+/** The game only mounts while the dialog is open, so it restarts each time. */
 export default function GameDialog({
   label,
   title,
@@ -15,15 +11,10 @@ export default function GameDialog({
   trigger,
   children,
 }: {
-  /** Accessible name of the dialog. */
   label: string;
   title: ReactNode;
   blurb: ReactNode;
   width?: number;
-  /**
-   * For games built around a square board: the height of everything that
-   * isn't the board. The dialog narrows on short screens so it never scrolls.
-   */
   fit?: number;
   trigger: (open: () => void) => ReactNode;
   children: ReactNode;
@@ -33,7 +24,6 @@ export default function GameDialog({
 
   const open = () => setIsOpen(true);
 
-  // Show the native modal once the game is mounted.
   useEffect(() => {
     if (isOpen && !dialog.current?.open) dialog.current?.showModal();
   }, [isOpen]);
@@ -52,12 +42,12 @@ export default function GameDialog({
             ? `min(94vw, ${width}px, calc(94vh - ${fit}px))`
             : `min(94vw, ${width}px)`,
         }}
-        className="m-auto max-h-[94vh] [scrollbar-color:var(--rule)_transparent] [scrollbar-width:thin] rounded-[1.25rem] border-[1.5px] border-ink bg-paper p-5 text-ink shadow-[7px_7px_0_var(--ink)] backdrop:bg-[#17150f]/50 backdrop:backdrop-blur-sm md:p-6"
+        className="m-auto max-h-[94vh] rounded-md border border-rule bg-paper p-5 text-ink shadow-[0_30px_80px_rgb(0_0_0/0.6)] [scrollbar-color:var(--rule)_transparent] [scrollbar-width:thin] backdrop:bg-[#07090b]/75 md:p-6"
         aria-label={label}
       >
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
-            <h3 className="font-serif text-4xl leading-none text-ink">
+            <h3 className="text-3xl leading-none font-black tracking-tight text-ink uppercase italic">
               {title}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
@@ -67,7 +57,7 @@ export default function GameDialog({
           <button
             type="button"
             onClick={() => dialog.current?.close()}
-            className="sticker shrink-0 bg-paper hover:bg-accent hover:text-paper"
+            className="sticker shrink-0 hover:bg-accent hover:text-paper"
             aria-label="Close"
           >
             ✕

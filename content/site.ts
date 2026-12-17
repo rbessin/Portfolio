@@ -1,8 +1,3 @@
-/**
- * Site-wide details: who I am, where to find me, and how the page is laid out.
- * Anything used in more than one place lives here.
- */
-
 export const profile = {
   name: "Raphaël Bessin",
   email: "bessin.raphael@gmail.com",
@@ -16,42 +11,25 @@ export const social = {
   itch: "https://raphaelbessin.itch.io",
 };
 
-/** Section ids, used for anchors (#projects …) and the nav's active state. */
-export const sections = {
-  top: "top",
-  about: "about",
-  hobbies: "hobbies",
-  projects: "projects",
-  experience: "experience",
-  skills: "skills",
-  contact: "contact",
-} as const;
-
-/** Top navigation, in page order. */
-export const nav = [
-  { id: sections.about, label: "About", n: "01" },
-  { id: sections.experience, label: "Experience", n: "02" },
-  { id: sections.projects, label: "Projects", n: "03" },
-  { id: sections.skills, label: "Skills", n: "04" },
-  { id: sections.contact, label: "Contact", n: "05" },
-];
-
-/** Hero passport stamps. */
-export const cities = {
-  grewUp: [
-    { code: "TYO", city: "Tokyo", coord: "35.68°N" },
-    { code: "LDN", city: "London", coord: "51.51°N" },
-    { code: "NYC", city: "New York", coord: "40.71°N" },
-  ],
-  now: { code: "BOS", city: "Boston", coord: "42.36°N" },
+export const hero = {
+  status: "Open to internships & co-ops · Jan–Aug 2028",
+  tagline:
+    "Building software that's well-crafted and genuinely useful, from editors and simulators to tools used by real teams.",
+  roles:
+    "CS @ Northeastern Honors · Software Lead, NERSim @ Northeastern Electric Racing · Incoming co-op @ WHOOP",
 };
 
-/** The scrolling banner under the hero: things to try on the page. */
-export const tryThings = [
-  { text: "Play chess against my bot", href: `#${sections.hobbies}` },
-  { text: "Race a 40-second marathon", href: `#${sections.hobbies}` },
-  { text: "Beat Dijkstra up a mountain", href: `#${sections.hobbies}` },
-  { text: "Frame a golden-hour shot", href: `#${sections.hobbies}` },
-  { text: "Wire up a 2-bit adder", href: `#${sections.projects}` },
-  { text: "Feed the simulation up top", href: `#${sections.top}` },
-];
+export const about = {
+  main: "I'm a CS student at Northeastern who likes building things that are fun to poke at and actually help someone.",
+  points: [
+    "Leading the software for NERSim, NER's vehicle simulator.",
+    "Co-oping at WHOOP from January to July 2027.",
+    "Looking for internships and co-ops from January to August 2028.",
+    "Grew up between Tokyo, London and New York; now in Boston.",
+  ],
+  facts: [
+    { label: "Studying", value: "CS · Honors", sub: "Northeastern · GPA 4.00" },
+    { label: "Team", value: "NER", sub: "NERSim software lead" },
+    { label: "Next co-op", value: "WHOOP", sub: "Jan – Jul 2027" },
+  ],
+};

@@ -1,9 +1,6 @@
 import type { Engine } from "./types";
 
-/**
- * Gray-Scott on the CPU, for devices without (fast) WebGL2. Same maths as the
- * shader, run on Float32Arrays and drawn through a 2D canvas.
- */
+/** CPU fallback for devices without fast WebGL2. */
 export function createCpuEngine(canvas: HTMLCanvasElement): Engine | null {
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;

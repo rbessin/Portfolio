@@ -4,12 +4,7 @@ import HikingGame from "./HikingGame";
 import MarathonGame from "./MarathonGame";
 import PhotoGame from "./PhotoGame";
 
-/**
- * The hobby mini-games, keyed by the `game` field in content/hobbies.tsx.
- * `width` is the pop-up's max width; `fit` (square-board games only) is the
- * height of everything around the board, so the pop-up shrinks to fit short
- * screens instead of scrolling.
- */
+/** Keyed by `game` in content/hobbies.tsx. `fit` is the height around a square board, so the pop-up shrinks instead of scrolling. */
 type Game = { Component: ComponentType; width: number; fit?: number };
 
 const registry = {

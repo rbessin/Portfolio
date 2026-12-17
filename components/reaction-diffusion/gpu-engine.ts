@@ -182,7 +182,8 @@ export function createGpuEngine(canvas: HTMLCanvasElement): Engine | null {
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
     dispose() {
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      // Don't lose the context: React may reuse this canvas (Strict Mode).
+      textures.forEach((t) => gl.deleteTexture(t));
     },
   };
 }

@@ -1,19 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-/**
- * A live Gray-Scott reaction–diffusion system (Turing patterns).
- *
- * Two chemicals, A and B, diffuse and react; B is drawn in a CSS colour.
- * It runs on the GPU through WebGL2 fragment shaders. Where WebGL2 is missing
- * or only software-emulated, the same maths runs on the CPU at a lower
- * resolution, so every visitor gets a pattern.
- *
- * - `seedFrom` grows the pattern out of the glyphs of on-page text.
- * - The pointer sprinkles B under the cursor, so new growth sprouts there.
- * - `rain` drops a tiny seed somewhere every few seconds, so cleared patches
- *   grow back, and `drift` slowly morphs between two parameter regimes.
- */
+/** Gray-Scott reaction–diffusion on WebGL2, with a lower-resolution CPU fallback. */
 import { createCpuEngine, hasFastWebGL2 } from "./cpu-engine";
 import { createGpuEngine } from "./gpu-engine";
 import { buildSeed, parseColor } from "./seed";
@@ -68,7 +56,6 @@ export default function ReactionField({
       return;
     }
     canvas.dataset.engine = gpu ? "gpu" : "cpu";
-    // The CPU fallback runs at a coarser grid and fewer steps to stay smooth.
     const simScale = gpu ? scale : Math.min(scale, 0.32);
     const steps = gpu
       ? stepsPerFrame
@@ -86,7 +73,7 @@ export default function ReactionField({
       disposed = false,
       lastWidth = 0,
       lastRain = performance.now();
-    let color = parseColor(
+    const color = parseColor(
       getComputedStyle(document.documentElement).getPropertyValue(colorVar),
     );
     let brushes: Brush[] = [];
@@ -162,17 +149,6 @@ export default function ReactionField({
       }
     });
 
-    const mo = new MutationObserver(() => {
-      color = parseColor(
-        getComputedStyle(document.documentElement).getPropertyValue(colorVar),
-      );
-      if (reduced && ready) engine.draw(color, alpha);
-    });
-    mo.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-
     document.fonts.ready.then(() => {
       if (disposed) return;
       setup();
@@ -191,7 +167,6 @@ export default function ReactionField({
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
-      mo.disconnect();
       window.removeEventListener("pointermove", onPointer);
       engine.dispose();
     };

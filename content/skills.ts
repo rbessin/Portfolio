@@ -1,4 +1,3 @@
-/** Skill cards, one per category. */
 export const toolkit = [
   {
     category: "Languages",
@@ -11,6 +10,7 @@ export const toolkit = [
       "GDScript",
       "SQL",
       "HTML/CSS",
+      "Assembly",
     ],
   },
   {
@@ -21,8 +21,10 @@ export const toolkit = [
       "Node.js",
       "Express",
       "Spring",
+      "FastAPI",
       "Django",
       "NumPy",
+      "Pandas",
       "Dash",
       "Tailwind",
       "Vite",
@@ -32,6 +34,7 @@ export const toolkit = [
     category: "Data",
     skills: [
       "PostgreSQL",
+      "Redis",
       "MongoDB",
       "Firebase",
       "Oracle DB",
@@ -54,24 +57,29 @@ export const toolkit = [
   },
 ];
 
-/** Spoken languages; `hello` shows on hover. */
 export const tongues = [
   {
     name: "English",
     level: "native",
-    hello: "Hello!",
-    tone: "bg-accent-2 text-paper",
   },
   {
     name: "French",
     level: "native",
-    hello: "Salut !",
-    tone: "bg-accent text-paper",
   },
   {
     name: "German",
     level: "intermediate",
-    hello: "Hallo!",
-    tone: "bg-sun text-[#17150f]",
   },
 ];
+
+/** Jobs and projects with their own chip in the Skills filter; the rest share "Other". */
+export const featuredSources = [
+  "FADEL",
+  "Northeastern Electric Racing",
+  "CurbYourCarbon",
+  "Stride Editor",
+  "Signal Relay",
+];
+
+/** Skills from classes, game jams and experiments, listed under "Other". */
+export const otherSkills = ["Assembly", "C#", "Unity", "Django", "Figma"];
