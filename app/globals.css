@@ -1,48 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-border: var(--border);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
+  --color-rule: var(--rule);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-subtle: var(--accent-subtle);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent-2: var(--accent-2);
+  --color-sun: var(--sun);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/* Same palette as components/site/theme.ts, for the mini-games and pop-ups. */
 :root {
-  --background: #f4f4f0;
-  --foreground: #1c1c1a;
-  --surface: #eaeae5;
-  --surface-raised: #ffffff;
-  --border: #d4d4cc;
-  --muted: #8a8a82;
-  --accent: #3d6b4f;
-  --accent-hover: #2f5340;
-  --accent-subtle: #e8f0eb;
-  --dot-dim: rgba(28, 28, 26, 0.2);
-  --dot-bright: rgba(28, 28, 26, 0.9);
-  /* Updated by DotGrid.tsx on mousemove */
-  --mouse-x: -9999px;
-  --mouse-y: -9999px;
-}
-
-[data-theme="dark"] {
-  --background: #141614;
-  --foreground: #e8e8e4;
-  --surface: #1e211e;
-  --surface-raised: #262926;
-  --border: #2e322e;
-  --muted: #6b6f6b;
-  --accent: #5a9e72;
-  --accent-hover: #6db585;
-  --accent-subtle: #1c2b20;
-  --dot-dim: rgba(255, 255, 255, 0.2);
-  --dot-bright: rgba(255, 255, 255, 0.9);
+  --bg: #07090b;
+  --paper: #0d1115;
+  --paper-deep: #131a20;
+  --ink: #d7e0e6;
+  --ink-soft: #b4c0c8;
+  --muted: #8592a0;
+  --rule: #1c242c;
+  --accent: #c6ff3d;
+  --accent-2: #3dd6ff;
+  --sun: #ffb83d;
+  --x-rd: #c6ff3d;
+  color-scheme: dark;
 }
 
 html {
@@ -50,57 +35,96 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
 }
 
-.section-glass {
-  background-color: color-mix(in srgb, var(--background) 82%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+::selection {
+  background: var(--accent);
+  color: var(--bg);
 }
 
-.dot-grid {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
+@layer components {
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.3rem 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+  }
 }
 
-.dot-grid::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    circle,
-    var(--dot-dim) 1px,
-    transparent 1px
-  );
-  background-size: 20px 20px;
+.hero-grid {
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.dot-grid::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    circle,
-    var(--dot-bright) 1px,
-    transparent 1px
-  );
-  background-size: 20px 20px;
-  -webkit-mask-image: radial-gradient(
-    circle 300px at var(--mouse-x) var(--mouse-y),
-    black 0%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    circle 300px at var(--mouse-x) var(--mouse-y),
-    black 0%,
-    transparent 100%
-  );
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(3deg);
+  }
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px) rotate(-1deg);
+  }
+  40%,
+  80% {
+    transform: translateX(6px) rotate(1deg);
+  }
+}
+
+@keyframes wire-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.wire-flow {
+  animation: wire-flow 0.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wire-flow {
+    stroke-dasharray: none;
+  }
 }
